@@ -81,7 +81,7 @@ scripts/with-local-db.mjs  local embedded Postgres for npm scripts
    - `AUTH_SECRET`: 32+ random characters (`node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`)
    - `ADMIN_EMAIL`, `ADMIN_PASSWORD`: the demo admin account (used by the first seed)
    - `DEMO_BASIC_AUTH`: for example `client:<password>`, to put the whole demo behind a password
-4. Deploy. `vercel.json` runs `db:migrate → db:seed --if-empty → next build`. The first deploy seeds the demo data; later deploys keep existing data. Functions run in `hnd1` (Tokyo).
+4. Deploy. `vercel.json` runs `db:migrate → db:seed --if-empty → next build`. The first deploy seeds the demo data; later deploys keep existing data. Functions run in `iad1` (Washington, D.C.), next to the Neon database in `us-east-1`; pages themselves are served from Vercel's global CDN.
 5. Check `https://<deployment>/api/health`. It should return `{"ok":true,"db":"postgres","prefectures":47,"shops":150}`.
 6. Send the client the URL plus the `DEMO_BASIC_AUTH` credentials, and the admin login if they should try the admin panel.
 
@@ -90,7 +90,7 @@ scripts/with-local-db.mjs  local embedded Postgres for npm scripts
 | Topic | On Hobby |
 |---|---|
 | Demo password | Vercel's own Password Protection needs Pro. Use `DEMO_BASIC_AUTH` instead (built into `src/proxy.ts`); it works on every plan. |
-| Region | One function region is allowed, so `"regions": ["hnd1"]` (Tokyo) in `vercel.json` is fine. |
+| Region | One function region is allowed. Keep it next to the database: Neon `us-east-1` → `"regions": ["iad1"]`. (If you move the database to Tokyo later, switch to `hnd1`.) |
 | Database | Neon's free plan is enough for the demo. A Neon free database pauses when idle, so the first request after a quiet period takes a little longer. |
 | Usage | Free monthly limits (100 GB transfer, 1M function calls, 5K image optimizations) are far above what a client demo uses. Demo images are SVGs and skip optimization. |
 | Terms | Hobby is for personal, non-commercial use. Check Vercel's Terms on whether a paid client project counts. Plan to move production to a Pro team, ideally owned and paid for by the client. |
