@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/><circle cx="498" cy="105" r="99" fill="#e0e7ff" opacity="0.17"/><circle cx="340" cy="143" r="175" fill="#e0e7ff" opacity="0.21"/><circle cx="85" cy="388" r="151" fill="#e0e7ff" opacity="0.27"/><circle cx="40" cy="516" r="224" fill="#e0e7ff" opacity="0.29"/><circle cx="527" cy="236" r="207" fill="#e0e7ff" opacity="0.14"/><circle cx="500" cy="585" r="241" fill="#e0e7ff" opacity="0.17"/>
+<text x="400" y="315" text-anchor="middle" font-family="sans-serif" font-size="28" letter-spacing="8" fill="#ffffff" opacity="0.55">DEMO IMAGE</text>
+</svg>
