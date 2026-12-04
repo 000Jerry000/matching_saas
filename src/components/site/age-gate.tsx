@@ -1,7 +1,7 @@
 "use client";
 
 import { AGE_COOKIE } from "@/lib/age-gate";
-import { siteConfig } from "@/lib/site";
+import { Logo } from "./logo";
 
 /**
  * 18+ confirmation overlay (年齢認証). Server-rendered on every public page and hidden by CSS
@@ -20,7 +20,7 @@ export function AgeGate() {
       aria-labelledby="age-gate-title"
     >
       <div className="w-full max-w-sm space-y-5 rounded-2xl bg-background p-6 text-center shadow-2xl">
-        <p className="text-sm font-bold text-primary">{siteConfig.name}</p>
+        <Logo className="mx-auto" />
         <h2 id="age-gate-title" className="text-lg font-bold">
           年齢確認
         </h2>

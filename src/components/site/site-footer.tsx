@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
+import { Logo } from "./logo";
 
 export function SiteFooter() {
   return (
     <footer className="mt-12 border-t bg-muted/40 pb-24 md:pb-8">
       <div className="mx-auto max-w-6xl space-y-4 px-4 pt-8 text-sm">
+        <Link href="/" className="inline-block">
+          <Logo />
+        </Link>
         <ul className="flex flex-wrap gap-x-5 gap-y-2 text-muted-foreground">
           <li><Link href="/about" className="hover:text-primary">当サイトについて</Link></li>
           <li><Link href="/for-shops" className="hover:text-primary">掲載をご希望の店舗様</Link></li>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { logout } from "@/app/admin/actions";
 import { requireAdmin } from "@/lib/admin/auth";
-import { siteConfig } from "@/lib/site";
+import { LogoMark, Wordmark } from "@/components/site/logo";
 
 export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
   const admin = await requireAdmin();
@@ -9,8 +9,10 @@ export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
     <>
       <header className="sticky top-0 z-30 border-b bg-background">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 text-sm">
-          <Link href="/admin" className="font-bold text-primary">
-            {siteConfig.name} <span className="text-foreground">管理</span>
+          <Link href="/admin" className="flex shrink-0 items-center gap-1.5" aria-label="管理画面トップ">
+            <LogoMark className="h-7" />
+            <Wordmark tagline={false} className="[&>span]:text-lg" />
+            <span className="rounded bg-foreground px-1.5 py-0.5 text-[10px] font-bold text-background">管理</span>
           </Link>
           <nav className="flex gap-4">
             <Link href="/admin" className="hover:text-primary">ダッシュボード</Link>

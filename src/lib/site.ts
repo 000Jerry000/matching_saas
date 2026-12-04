@@ -4,6 +4,8 @@
  */
 export const siteConfig = {
   name: "店舗ナビ（仮）",
+  /** Logo wordmark: `primary` in ink, `accent` in brand rose, `tagline` above it (see components/site/logo.tsx). */
+  logo: { primary: "店舗", accent: "ナビ", tagline: "全国店舗検索ポータル" },
   tagline: "全国の店舗を都道府県・エリアから探せる",
   description:
     "全国の店舗を都道府県・エリア別に掲載。営業時間・料金・アクセスを比較して、目的のお店までスムーズにご案内します。",

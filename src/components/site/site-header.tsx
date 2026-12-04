@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { getGeoTree } from "@/lib/queries";
-import { siteConfig } from "@/lib/site";
+import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 
 export async function SiteHeader() {
@@ -14,8 +14,8 @@ export async function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b bg-background/95 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4">
-        <Link href="/" className="flex items-baseline gap-2">
-          <span className="text-lg font-bold tracking-tight text-primary">{siteConfig.name}</span>
+        <Link href="/" className="shrink-0">
+          <Logo />
         </Link>
         <nav className="ml-6 hidden items-center gap-5 text-sm font-medium md:flex">
           <Link href="/search" className="hover:text-primary">条件から探す</Link>

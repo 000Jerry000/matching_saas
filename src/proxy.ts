@@ -6,7 +6,7 @@ import { SESSION_COOKIE, verifySessionToken } from "@/lib/session";
 const PREF_SLUGS = new Set(PREFECTURES.map((p) => p.slug));
 const AREA_KEYS = new Set(AREAS.map((a) => `${a.prefSlug}/${a.slug}`));
 /** First path segments owned by other routes (everything else at /:x or /:x/:y is /[pref] or /[pref]/[area]). */
-const RESERVED = new Set(["about", "terms", "privacy", "for-shops", "search", "ranking", "new", "coupons", "shop", "admin", "api", "robots.txt", "sitemap.xml", "demo", "_next", "favicon.ico"]);
+const RESERVED = new Set(["about", "terms", "privacy", "for-shops", "search", "ranking", "new", "coupons", "shop", "admin", "api", "robots.txt", "sitemap.xml", "demo", "_next", "favicon.ico", "icon.svg", "apple-icon.png"]);
 
 /**
  * With partial prerendering, the first request for an unknown /[pref] or /[pref]/[area] would get
