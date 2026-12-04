@@ -75,7 +75,7 @@ scripts/with-local-db.mjs  local embedded Postgres for npm scripts
 
 ## Deploying to Vercel
 
-1. Push this repository to GitHub, then **Import** it in Vercel (framework: Next.js). Use the **Pro** plan: Hobby is for non-commercial use only.
+1. Push this repository to GitHub, then **Import** it in Vercel (framework: Next.js). The demo runs on the free **Hobby** plan; see the notes below.
 2. **Storage → Marketplace → Neon → connect to the project.** This sets `DATABASE_URL` (pooled) for each environment.
 3. In **Settings → Environment Variables**, add:
    - `AUTH_SECRET`: 32+ random characters (`node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`)
@@ -84,6 +84,17 @@ scripts/with-local-db.mjs  local embedded Postgres for npm scripts
 4. Deploy. `vercel.json` runs `db:migrate → db:seed --if-empty → next build`. The first deploy seeds the demo data; later deploys keep existing data. Functions run in `hnd1` (Tokyo).
 5. Check `https://<deployment>/api/health`. It should return `{"ok":true,"db":"postgres","prefectures":47,"shops":150}`.
 6. Send the client the URL plus the `DEMO_BASIC_AUTH` credentials, and the admin login if they should try the admin panel.
+
+### Hobby (free) plan notes
+
+| Topic | On Hobby |
+|---|---|
+| Demo password | Vercel's own Password Protection needs Pro. Use `DEMO_BASIC_AUTH` instead (built into `src/proxy.ts`); it works on every plan. |
+| Region | One function region is allowed, so `"regions": ["hnd1"]` (Tokyo) in `vercel.json` is fine. |
+| Database | Neon's free plan is enough for the demo. A Neon free database pauses when idle, so the first request after a quiet period takes a little longer. |
+| Usage | Free monthly limits (100 GB transfer, 1M function calls, 5K image optimizations) are far above what a client demo uses. Demo images are SVGs and skip optimization. |
+| Terms | Hobby is for personal, non-commercial use. Check Vercel's Terms on whether a paid client project counts. Plan to move production to a Pro team, ideally owned and paid for by the client. |
+| Content | Vercel's Acceptable Use Policy bars obscene or sexually exploitative content and "objectionable purposes" for non-Enterprise plans. The demo (fictional, neutral data) is fine; confirm hosting for the real content before launch. |
 
 **At public launch:** remove `DEMO_BASIC_AUTH`, set `NEXT_PUBLIC_INDEXABLE=true` and `NEXT_PUBLIC_SITE_URL=https://<domain>`, add the domain, submit `sitemap.xml` to Search Console, and replace the terms and privacy templates.
 
